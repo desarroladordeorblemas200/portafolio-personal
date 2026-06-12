@@ -363,6 +363,11 @@ header {
     font-weight: 500;
     margin-right: 4px;
     user-select: none;
+    transition: text-shadow var(--transition);
+}
+
+.hero-title:hover .prompt {
+    text-shadow: 0 0 8px var(--accent);
 }
 
 .cursor {
