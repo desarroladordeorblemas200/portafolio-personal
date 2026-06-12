@@ -2,6 +2,33 @@
     'use strict';
 
     // =============================================
+    // Boot Sequence — Auto-hide
+    // =============================================
+    const bootOverlay = document.getElementById('boot-overlay');
+    if (bootOverlay) {
+        setTimeout(function () {
+            bootOverlay.classList.add('hidden');
+        }, 2600);
+    }
+
+    // =============================================
+    // Uptime Counter
+    // =============================================
+    const uptimeEl = document.getElementById('uptime');
+    if (uptimeEl) {
+        var startTime = Date.now();
+        function updateUptime() {
+            var elapsed = Math.floor((Date.now() - startTime) / 1000);
+            var d = Math.floor(elapsed / 86400);
+            var h = Math.floor((elapsed % 86400) / 3600);
+            var m = Math.floor((elapsed % 3600) / 60);
+            uptimeEl.textContent = d + 'd ' + h + 'h ' + m + 'm';
+        }
+        updateUptime();
+        setInterval(updateUptime, 30000);
+    }
+
+    // =============================================
     // ASCII Art — Typing Effect
     // =============================================
     const asciiEl = document.getElementById('ascii-text');
@@ -267,15 +294,17 @@
     }
 
     // =============================================
-    // Canvas Particles
+    // Canvas — Particles + Matrix Rain
     // =============================================
     const canvas = document.getElementById('particles-canvas');
     if (canvas) {
         const ctx = canvas.getContext('2d');
         let particles = [];
+        let drops = [];
         let animId = null;
         let mouseX = 0;
         let mouseY = 0;
+        const matrixChars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
 
         function resizeCanvas() {
             canvas.width = window.innerWidth;
@@ -284,6 +313,7 @@
 
         window.addEventListener('resize', function () {
             resizeCanvas();
+            initDrops();
         });
 
         window.addEventListener('scroll', function () {
@@ -319,16 +349,45 @@
         }
 
         function initParticles() {
-            const count = Math.min(60, Math.max(20, Math.floor(window.innerWidth / 25)));
+            const count = Math.min(40, Math.max(15, Math.floor(window.innerWidth / 30)));
             particles = [];
             for (var i = 0; i < count; i++) {
                 particles.push(createParticle());
             }
         }
 
+        function initDrops() {
+            const cols = Math.floor(canvas.width / 24);
+            drops = [];
+            for (var i = 0; i < cols; i++) {
+                drops.push({
+                    x: i * 24,
+                    y: Math.random() * canvas.height,
+                    speed: Math.random() * 2 + 1,
+                    chars: []
+                });
+            }
+        }
+
         function drawParticles() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+            // Draw matrix drops
+            var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            var matrixAlpha = isDark ? 0.12 : 0.06;
+            ctx.font = '14px "JetBrains Mono", monospace';
+            drops.forEach(function (drop) {
+                var char = matrixChars[Math.floor(Math.random() * matrixChars.length)];
+                ctx.fillStyle = 'rgba(0, 210, 211, ' + matrixAlpha + ')';
+                ctx.fillText(char, drop.x, drop.y);
+                drop.y += drop.speed;
+                if (drop.y > canvas.height) {
+                    drop.y = -20;
+                    drop.speed = Math.random() * 2 + 1;
+                }
+            });
+
+            // Draw particles
             particles.forEach(function (p, i) {
                 p.x += p.vx;
                 p.y += p.vy;
@@ -380,6 +439,7 @@
         }
 
         initParticles();
+        initDrops();
         resizeCanvas();
         drawParticles();
 
@@ -396,5 +456,19 @@
             });
         }
     }
+
+    // =============================================
+    // Scroll-based Progress Bar
+    // =============================================
+    const progressBar = document.createElement('div');
+    progressBar.className = 'scroll-progress';
+    document.body.appendChild(progressBar);
+
+    window.addEventListener('scroll', function () {
+        var scrollTop = window.scrollY;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = progress + '%';
+    });
 
 })();

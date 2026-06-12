@@ -35,6 +35,15 @@
     </script>
 </head>
 <body>
+    <div id="boot-overlay">
+        <div class="boot-content">
+            <p class="boot-line"><span class="boot-prompt">[</span>  <span class="boot-prompt">]</span> Booting system...</p>
+            <p class="boot-line boot-delay-1"><span class="boot-prompt">[</span> ✓ <span class="boot-prompt">]</span> Loading kernel modules</p>
+            <p class="boot-line boot-delay-2"><span class="boot-prompt">[</span> ✓ <span class="boot-prompt">]</span> Initializing display</p>
+            <p class="boot-line boot-delay-3"><span class="boot-prompt">[</span> ✓ <span class="boot-prompt">]</span> Starting user session</p>
+            <p class="boot-line boot-delay-4"><span class="boot-prompt">[</span> ✓ <span class="boot-prompt">]</span> Ready<span class="boot-cursor">_</span></p>
+        </div>
+    </div>
     <canvas id="particles-canvas"></canvas>
 
     <div class="theme-toggle" id="themeToggle" aria-label="Cambiar modo oscuro" role="button" tabindex="0">
@@ -53,23 +62,37 @@
                 <a href="#inicio" class="nav-logo">FM</a>
                 <button class="nav-toggle" id="navToggle" aria-label="Menú">☰</button>
                 <ul class="nav-menu" id="navMenu">
-                    <li><a href="#inicio">Inicio</a></li>
-                    <li><a href="#sobre-mi">Sobre Mí</a></li>
-                    <li><a href="#habilidades">Habilidades</a></li>
-                    <li><a href="#proyectos">Proyectos</a></li>
-                         <li><a href="contacto.html">Contacto</a></li>
+                    <li><a href="#inicio"><span class="nav-prompt">$</span> Inicio</a></li>
+                    <li><a href="#sobre-mi"><span class="nav-prompt">$</span> Sobre Mí</a></li>
+                    <li><a href="#habilidades"><span class="nav-prompt">$</span> Habilidades</a></li>
+                    <li><a href="#proyectos"><span class="nav-prompt">$</span> Proyectos</a></li>
+                    <li><a href="contacto.html"><span class="nav-prompt">$</span> Contacto</a></li>
                 </ul>
             </nav>
 
-            <div class="hero">
-                <span class="hero-badge">🟢 Disponible para proyectos</span>
-                <pre id="ascii-text" class="ascii-art"></pre>
-                <h1 class="hero-title">Felipe Meliqueo</h1>
-                <p class="hero-subtitle">Estudiante de Programación · Técnico en Desarrollo</p>
-                <p class="hero-location">📍 Nueva Imperial, Temuco</p>
-                <div class="hero-cta">
-                    <a href="#proyectos" class="btn btn-primary">⬇ Ver Proyectos</a>
-                    <a href="contacto.html" class="btn btn-secondary">✉ Contactar</a>
+            <div class="terminal-window">
+                <div class="terminal-titlebar">
+                    <span class="terminal-dot dot-red"></span>
+                    <span class="terminal-dot dot-yellow"></span>
+                    <span class="terminal-dot dot-green"></span>
+                    <span class="terminal-title">portfolio@felipe:~/</span>
+                </div>
+                <div class="hero">
+                    <span class="hero-badge">🟢 Disponible para proyectos</span>
+                    <div class="ascii-container">
+                        <div class="ascii-lines">
+                            <span>01</span><span>02</span><span>03</span>
+                            <span>04</span><span>05</span><span>06</span>
+                        </div>
+                        <pre id="ascii-text" class="ascii-art"></pre>
+                    </div>
+                    <h1 class="hero-title"><span class="prompt">&gt;</span> Felipe Meliqueo<span class="cursor">_</span></h1>
+                    <p class="hero-subtitle">Estudiante de Programación · Técnico en Desarrollo</p>
+                    <p class="hero-location">📍 Nueva Imperial, Temuco</p>
+                    <div class="hero-cta">
+                        <a href="#proyectos" class="btn btn-primary">⬇ Ver Proyectos</a>
+                        <a href="contacto.html" class="btn btn-secondary">✉ Contactar</a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -353,6 +376,7 @@
             </div>
             <div class="footer-bottom">
                 <p>&copy; 2026 Felipe Meliqueo — Todos los derechos reservados</p>
+                <p class="footer-status"><span class="status-dot"></span> System: Online &nbsp;|&nbsp; Uptime: <span id="uptime">0d 0h 0m</span></p>
             </div>
         </div>
     </footer>
