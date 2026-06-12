@@ -314,7 +314,7 @@ header {
 .hero-bg-image {
     position: absolute;
     inset: 0;
-    background-image: url('img/programación.avif');
+    background-image: url('../img/programación.avif');
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
