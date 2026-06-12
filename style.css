@@ -376,6 +376,7 @@ header {
     font-weight: 300;
     animation: blink 1s step-end infinite;
     user-select: none;
+    opacity: 0.85;
 }
 
 @keyframes blink {
